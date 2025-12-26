@@ -1,0 +1,104 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Fondo adaptable */
+body {
+    min-height: 100vh;
+    background-image: url("fondo.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover; /* CLAVE */
+    background-attachment: fixed;
+}
+
+/* Oscurece el fondo para que el texto se lea bien */
+.overlay {
+    min-height: 100vh;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.65)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Tarjeta */
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 30px 25px;
+    border-radius: 18px;
+    text-align: center;
+    color: #fff;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    animation: aparecer 1.2s ease;
+}
+
+/* Título */
+.card h1 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+/* Texto */
+.card p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Botón */
+button {
+    background: linear-gradient(135deg, #ff5fa2, #ff2f85);
+    border: none;
+    padding: 14px 24px;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(255, 47, 133, 0.5);
+}
+
+/* Animación */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 📱 Ajustes para celular */
+@media (max-width: 600px) {
+    body {
+        background-attachment: scroll; /* mejora rendimiento en móviles */
+    }
+
+    .card {
+        padding: 25px 18px;
+    }
+
+    .card h1 {
+        font-size: 22px;
+    }
+
+    .card p {
+        font-size: 16px;
+    }
+}
